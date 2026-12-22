@@ -86,6 +86,9 @@
     .bigstat .bs-num.g { color: var(--good); }
     .bigstat .bs-num.r { color: var(--critical); }
     .bigstat .bs-cap { font-size: 12px; color: var(--muted); margin-top: 4px; max-width: 180px; }
+    .bigstat .bs-cmp { font-size: 12px; font-weight: 600; margin-top: 6px; max-width: 200px; }
+    .bs-cmp .g { color: var(--good); }
+    .bs-cmp .r { color: var(--critical); }
 
     /* ── tabelas ── */
     table   { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -121,30 +124,37 @@
 <header>
   <p class="label">Brasil Paralelo · <!-- SEÇÃO/TEMA --></p>
   <h1><!-- TÍTULO PRINCIPAL --></h1>
-  <p class="sub"><!-- Subtítulo ou descrição da campanha/período --></p>
+  <p class="sub"><!-- Subtítulo ou descrição da campanha --></p>
+  <p class="sub">Dados de <span id="periodo">—</span> · atualizado em <span id="lastUpdate">—</span></p>
 </header>
 
 <main>
 
   <!-- ── SEÇÃO EXEMPLO ────────────────────────────────────────────────────── -->
+  <!-- A primeira seção passa no teste dos 5 segundos: quem nunca viu a página diz qual é
+       o indicador principal e se ele está bom ou ruim sem rolar. -->
   <section>
-    <h2><!-- Título da seção --></h2>
+    <!-- O h2 diz a conclusão ("O motor trocou de canal"), não o assunto ("Vendas por canal").
+         Número no título vem do data.json; após cada refresh, conferir se a frase continua verdadeira. -->
+    <h2><!-- Conclusão da seção --></h2>
 
-    <!-- Bigstats -->
+    <!-- Bigstats: de 3 a 5, o principal primeiro, cada um com comparação (meta, período anterior...) -->
     <div class="stats">
       <div class="bigstat">
         <div class="bs-num" id="statLeads">—</div>
         <div class="bs-cap">leads totais</div>
+        <div class="bs-cmp" id="cmpLeads"></div>
       </div>
       <div class="bigstat">
-        <div class="bs-num g" id="statConv">—</div>
+        <div class="bs-num" id="statConv">—</div>
         <div class="bs-cap">taxa de conversão</div>
+        <div class="bs-cmp" id="cmpConv"></div>
       </div>
     </div>
 
     <!-- Gráfico -->
     <div class="card">
-      <p class="label">Exemplo de gráfico</p>
+      <p class="label"><!-- O que o gráfico mede · unidade · período --></p>
       <canvas id="meuGrafico" height="200"></canvas>
     </div>
 
@@ -160,7 +170,7 @@
 </main>
 
 <footer>
-  Brasil Paralelo · Análise gerada com Claude Code · <span id="lastUpdate"></span><br>
+  Brasil Paralelo · Análise gerada com Claude Code<br>
   Fontes: <!-- listar tabelas BQ usadas -->
 </footer>
 
@@ -207,15 +217,32 @@ const valueLabels = (fmt) => ({
 });
 const pct = v => v.toLocaleString('pt-BR') + '%';
 
+/* linha de comparação do KPI: "▲ 12,0% vs. semana anterior · melhor"
+   k = { valor, base, base_label }   pp: diferença em pontos percentuais (para taxas)
+   subirEhBom: false para custo, CAC, churn */
+function comparar(id, k, { pp = false, subirEhBom = true } = {}) {
+  const el = document.getElementById(id);
+  if (k?.valor == null || k.base == null || (!pp && k.base === 0)) { el.textContent = 'sem base de comparação'; return; }
+  const d = pp ? k.valor - k.base : (k.valor / k.base - 1) * 100;
+  const txt = Math.abs(d).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + (pp ? ' p.p.' : '%');
+  if (Math.abs(d) < 0.05) { el.textContent = `= estável vs. ${k.base_label}`; return; }
+  const bom = (d > 0) === subirEhBom;
+  el.innerHTML = `<span class="${bom ? 'g' : 'r'}">${d > 0 ? '▲' : '▼'}</span> ${txt} vs. ${k.base_label} · ${bom ? 'melhor' : 'pior'}`;
+}
+
 /* ── initCharts: recebe D = data.json parseado ── */
 function initCharts(D) {
-  /* atualiza data no rodapé */
-  const upd = document.getElementById('lastUpdate');
-  if (upd) upd.textContent = 'Dados de ' + new Date(D.updated_at).toLocaleDateString('pt-BR');
+  /* período e atualização no cabeçalho */
+  const dia = s => new Date(s + 'T12:00:00').toLocaleDateString('pt-BR');
+  document.getElementById('periodo').textContent    = `${dia(D.periodo.inicio)} a ${dia(D.periodo.fim)}`;
+  document.getElementById('lastUpdate').textContent =
+    new Date(D.updated_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
   /* bigstats */
-  document.getElementById('statLeads').textContent = D.totalLeads?.toLocaleString('pt-BR') ?? '—';
-  document.getElementById('statConv').textContent  = (D.convGlobal ?? 0).toFixed(2).replace('.', ',') + '%';
+  document.getElementById('statLeads').textContent = D.kpis.leads.valor.toLocaleString('pt-BR');
+  document.getElementById('statConv').textContent  = D.kpis.conv.valor.toFixed(2).replace('.', ',') + '%';
+  comparar('cmpLeads', D.kpis.leads);
+  comparar('cmpConv',  D.kpis.conv, { pp: true });
 
   /* gráfico exemplo — adaptar conforme dados reais */
   new Chart(meuGrafico, {

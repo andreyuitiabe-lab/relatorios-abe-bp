@@ -3,8 +3,12 @@
 Refresh report data from BigQuery.
 
 Usage:
-  python refresh.py          # atualiza data.json
-  python refresh.py --push   # atualiza + git add/commit/push
+  python refresh.py          # atualiza data.json (passo padrão)
+  python refresh.py --push   # atualiza + git add/commit/push — só com ok do André
+                             # (repo público; revisar o diff antes)
+
+Queries rodam via cliente Python do BigQuery (ADC, igual ao ~/bin/bqq).
+Nunca usar `bq query`: a credencial do bq CLI expira e quebra em sessão não-interativa.
 
 Copiar este arquivo para a pasta do relatório e adaptar:
   1. Mudar TABLE e TAG (ou remover TAG se não for campanha)
@@ -13,7 +17,7 @@ Copiar este arquivo para a pasta do relatório e adaptar:
   4. Garantir que build() retorna um dict compatível com o que initCharts(D) espera no index.html
 """
 
-import json, subprocess, sys, datetime
+import json, subprocess, sys, datetime, warnings
 from pathlib import Path
 
 # ─── config ──────────────────────────────────────────────────────────────────
@@ -22,17 +26,20 @@ TAG   = "XXX"    # sigla da campanha (nm_tag), ou remover se não for campanha
 OUT   = Path(__file__).parent / "data.json"
 
 # ─── BQ helper ───────────────────────────────────────────────────────────────
+_CLIENT = None
+
 def bq(sql: str, max_rows: int = 5000) -> list[dict]:
-    """Executa query no BQ e retorna lista de dicts (todos os valores são str)."""
-    r = subprocess.run(
-        ["bq", "query", "--nouse_legacy_sql", "--format=json",
-         f"--max_rows={max_rows}", sql],
-        capture_output=True, text=True
-    )
-    if r.returncode != 0:
-        raise RuntimeError(r.stderr.strip())
-    out = r.stdout.strip()
-    return json.loads(out) if out else []
+    """Executa query no BQ (ADC, como o bqq) e retorna lista de dicts.
+
+    Valores vêm como str (None fica None) — mesma interface do antigo `bq --format=json`.
+    """
+    global _CLIENT
+    if _CLIENT is None:
+        warnings.filterwarnings("ignore")
+        from google.cloud import bigquery
+        _CLIENT = bigquery.Client(project="bp-datawarehouse")
+    rows = _CLIENT.query(sql).result(max_results=max_rows)
+    return [{k: (None if v is None else str(v)) for k, v in r.items()} for r in rows]
 
 def fi(v) -> float:
     """Cast seguro para float."""
@@ -71,6 +78,12 @@ def build() -> dict:
     # return {
     #     "updated_at": datetime.datetime.now().isoformat(timespec="seconds"),
     #     "campaign": TAG,
+    #     "periodo": {"inicio": "2026-01-01", "fim": "2026-01-31"},   # vai no cabeçalho
+    #     # todo KPI do topo leva a base de comparação (mesmo nº de dias que o período)
+    #     "kpis": {
+    #         "leads": {"valor": ii(tot["leads"]), "base": ii(ant["leads"]), "base_label": "mês anterior"},
+    #         "conv":  {"valor": fi(tot["conv"]),  "base": fi(ant["conv"]),  "base_label": "mês anterior"},
+    #     },
     #     "semanal": {
     #         "labels": [str(r["semana"]) for r in conv_rows],
     #         "leads":  [ii(r["leads"])   for r in conv_rows],
