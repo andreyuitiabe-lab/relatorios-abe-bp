@@ -1,15 +1,15 @@
 {
- "atualizado_em": "2026-09-18T08:40:17",
- "asof": "2026-09-16",
- "demand_index": 1.0,
+ "atualizado_em": "2026-10-01T08:40:20",
+ "asof": "2026-09-29",
+ "demand_index": 1.1,
  "estrategico": {
-  "spend_ma7": 237097,
-  "roas_marginal": 1.41,
+  "spend_ma7": 143052,
+  "roas_marginal": 1.66,
   "breakeven_margem": 1.33,
-  "istar_margem": 283377,
-  "istar_margem_lo": 113155,
-  "istar_margem_hi": 358619,
-  "teto_receita": 739310,
+  "istar_margem": 295126,
+  "istar_margem_lo": 241378,
+  "istar_margem_hi": 437910,
+  "teto_receita": 769964,
   "margem_usada": 0.75
  },
  "v32": {
@@ -21,308 +21,364 @@
  },
  "recomendacoes": [
   {
-   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro",
+   "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Pack 4",
    "acao": "REDUZIR",
-   "motivo": "PIVOTAR (D10: ROAS acum < 0,9)",
-   "spend_dia": 5857,
-   "cpa3": 799,
+   "motivo": "C=1.37 | CPA_3d R$432 vs teto R$719 | ROAS_3d 1.90",
+   "spend_dia": 36715,
+   "cpa3": 432,
+   "roas3": 1.9,
+   "teto": 719,
+   "tipo": "LAN"
+  },
+  {
+   "campanha": "[LAN] [TEC] [VENDA] [ADVANTAGE] Setembro",
+   "acao": "REDUZIR",
+   "motivo": "C=1.25 | CPA_3d R$337 vs teto R$261 | ROAS_3d 0.85",
+   "spend_dia": 3035,
+   "cpa3": 337,
    "roas3": 0.85,
-   "teto": 475,
-   "tipo": "PPT"
+   "teto": 261,
+   "tipo": "LAN"
   },
   {
-   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Brasil",
+   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro | Ultimos dias",
    "acao": "REDUZIR",
-   "motivo": "C=1.66 | CPA_3d R$472 vs teto R$194 | ROAS_3d 1.04",
-   "spend_dia": 1416,
-   "cpa3": 472,
-   "roas3": 1.04,
-   "teto": 194,
+   "motivo": "C=1.06 | CPA_3d R$613 vs teto R$472 | ROAS_3d 0.61",
+   "spend_dia": 2658,
+   "cpa3": 613,
+   "roas3": 0.61,
+   "teto": 472,
    "tipo": "PPT"
   },
   {
-   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro",
-   "acao": "AUMENTAR",
-   "motivo": "C=0.66 | CPA_3d R$381 < teto R$832 | ROAS_3d 2.95",
-   "spend_dia": 30392,
-   "cpa3": 381,
-   "roas3": 2.95,
-   "teto": 832,
+   "campanha": "[LAN] [LAC] [VENDA] [ADVANTAGE] Setembro | Video View ENE Setembro | Oberte conversoes de todos os clientes",
+   "acao": "REDUZIR",
+   "motivo": "PIVOTAR (D7: ROAS acum < 0,7)",
+   "spend_dia": 571,
+   "cpa3": 857,
+   "roas3": 0.23,
+   "teto": 196,
    "tipo": "LAN"
   },
   {
-   "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Pack 2",
-   "acao": "AUMENTAR",
-   "motivo": "C=0.66 | CPA_3d R$314 < teto R$675 | ROAS_3d 2.76",
-   "spend_dia": 5966,
-   "cpa3": 314,
-   "roas3": 2.76,
-   "teto": 675,
+   "campanha": "[LAN] [LAC] [VENDA] [ADVANTAGE] Setembro | Video View ENE Agosto | Oberte conversoes de todos os clientes",
+   "acao": "ALERTA",
+   "motivo": "ramp com ROAS_3d 0.14 e CPA 1695>teto 876",
+   "spend_dia": 565,
+   "cpa3": 1695,
+   "roas3": 0.14,
+   "teto": 876,
    "tipo": "LAN"
   },
   {
-   "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Escala | Maximizar conv.",
-   "acao": "AUMENTAR",
-   "motivo": "C=0.78 | CPA_3d R$131 < teto R$165 | ROAS_3d 1.81",
-   "spend_dia": 4161,
-   "cpa3": 131,
-   "roas3": 1.81,
-   "teto": 165,
-   "tipo": "PPT"
-  },
-  {
-   "campanha": "[PPT] [FNC] [VENDA] [ADVANTAGE] Brasil",
-   "acao": "AUMENTAR",
-   "motivo": "C=0.78 | CPA_3d R$116 < teto R$156 | ROAS_3d 2.22",
-   "spend_dia": 3638,
-   "cpa3": 116,
-   "roas3": 2.22,
-   "teto": 156,
-   "tipo": "PPT"
-  },
-  {
-   "campanha": "[LAN] [ENE] [VENDA] [ADVANTAGE] Agosto",
-   "acao": "AUMENTAR",
-   "motivo": "C=0.52 | CPA_3d R$105 < teto R$205 | ROAS_3d 4.57",
-   "spend_dia": 1790,
-   "cpa3": 105,
-   "roas3": 4.57,
-   "teto": 205,
-   "tipo": "LAN"
-  },
-  {
-   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro | Ultimas Horas",
+   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro | Flash",
    "acao": "MANTER",
-   "motivo": "C=1.05 | CPA_3d R$595 vs teto R$1069",
-   "spend_dia": 75948,
-   "cpa3": 595,
-   "roas3": 2.39,
-   "teto": 1069,
+   "motivo": "C=1.13 | CPA_3d R$677 vs teto R$1010",
+   "spend_dia": 59107,
+   "cpa3": 677,
+   "roas3": 1.76,
+   "teto": 1010,
    "tipo": "LAN"
   },
   {
-   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro | Pack 2",
+   "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Pack 5",
    "acao": "MANTER",
-   "motivo": "C=0.89 | CPA_3d R$530 vs teto R$986",
-   "spend_dia": 30736,
-   "cpa3": 530,
-   "roas3": 2.29,
-   "teto": 986,
+   "motivo": "C=1.14 | CPA_3d R$346 vs teto R$732",
+   "spend_dia": 20534,
+   "cpa3": 346,
+   "roas3": 2.52,
+   "teto": 732,
    "tipo": "LAN"
   },
   {
-   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro | Ultimas Horas | Pack 2",
+   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro | Flash pack 2 e 3",
    "acao": "MANTER",
-   "motivo": "C=1.02 | CPA_3d R$778 vs teto R$976",
-   "spend_dia": 13480,
-   "cpa3": 778,
-   "roas3": 1.69,
-   "teto": 976,
+   "motivo": "C=1.07 | CPA_3d R$764 vs teto R$902",
+   "spend_dia": 17074,
+   "cpa3": 764,
+   "roas3": 1.48,
+   "teto": 902,
    "tipo": "LAN"
   },
   {
    "campanha": "[LAN] [ELS] [VENDA] [ADVANTAGE] Junho parte 2",
    "acao": "MANTER",
-   "motivo": "C=0.91 | CPA_3d R$140 vs teto R$158",
-   "spend_dia": 6905,
-   "cpa3": 140,
-   "roas3": 2.01,
-   "teto": 158,
+   "motivo": "C=0.93 | CPA_3d R$156 vs teto R$186",
+   "spend_dia": 7367,
+   "cpa3": 156,
+   "roas3": 1.42,
+   "teto": 186,
    "tipo": "LAN"
   },
   {
-   "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Pack 3",
+   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro | Vitalicio",
    "acao": "MANTER",
-   "motivo": "C=1.00 | CPA_3d R$321 vs teto R$641",
-   "spend_dia": 5461,
-   "cpa3": 321,
-   "roas3": 2.72,
-   "teto": 641,
-   "tipo": "LAN"
-  },
-  {
-   "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Pack 4",
-   "acao": "MANTER",
-   "motivo": "C=1.02 | CPA_3d R$345 vs teto R$671",
-   "spend_dia": 5054,
-   "cpa3": 345,
-   "roas3": 2.65,
-   "teto": 671,
-   "tipo": "LAN"
-  },
-  {
-   "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Julho | Top 20",
-   "acao": "MANTER",
-   "motivo": "C=0.92 | CPA_3d R$146 vs teto R$177",
-   "spend_dia": 4031,
-   "cpa3": 146,
-   "roas3": 2.17,
-   "teto": 177,
+   "motivo": "C=1.15 | CPA_3d R$710 vs teto R$1174",
+   "spend_dia": 6150,
+   "cpa3": 710,
+   "roas3": 2.14,
+   "teto": 1174,
    "tipo": "PPT"
   },
   {
-   "campanha": "[LAN] [ENE] [VENDA] [ADVANTAGE] Setembro | Top 20",
+   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro",
    "acao": "MANTER",
-   "motivo": "C=0.93 | CPA_3d R$145 vs teto R$169",
-   "spend_dia": 1501,
-   "cpa3": 145,
-   "roas3": 2.13,
-   "teto": 169,
+   "motivo": "C=0.91 | CPA_3d R$451 vs teto R$429",
+   "spend_dia": 5262,
+   "cpa3": 451,
+   "roas3": 1.08,
+   "teto": 429,
+   "tipo": "PPT"
+  },
+  {
+   "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Escala | Maximizar conv.",
+   "acao": "MANTER",
+   "motivo": "C=0.90 | CPA_3d R$176 vs teto R$193",
+   "spend_dia": 3865,
+   "cpa3": 176,
+   "roas3": 1.46,
+   "teto": 193,
+   "tipo": "PPT"
+  },
+  {
+   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro | Flash Pack 4",
+   "acao": "MANTER",
+   "motivo": "C=1.08 | CPA_3d R$838 vs teto R$1065",
+   "spend_dia": 3352,
+   "cpa3": 838,
+   "roas3": 1.52,
+   "teto": 1065,
    "tipo": "LAN"
   },
   {
-   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro | Acaba hoje",
+   "campanha": "[PPT] [FNC] [VENDA] [ADVANTAGE] Brasil",
    "acao": "MANTER",
-   "motivo": "C=1.00 | CPA_3d R$396 vs teto R$1055",
-   "spend_dia": 925,
-   "cpa3": 396,
-   "roas3": 3.57,
-   "teto": 1055,
-   "tipo": "LAN"
+   "motivo": "C=0.88 | CPA_3d R$132 vs teto R$194",
+   "spend_dia": 3265,
+   "cpa3": 132,
+   "roas3": 2.66,
+   "teto": 194,
+   "tipo": "PPT"
+  },
+  {
+   "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Julho | Top 20",
+   "acao": "MANTER",
+   "motivo": "C=1.10 | CPA_3d R$185 vs teto R$205",
+   "spend_dia": 3028,
+   "cpa3": 185,
+   "roas3": 1.25,
+   "teto": 205,
+   "tipo": "PPT"
+  },
+  {
+   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro | influs",
+   "acao": "MANTER",
+   "motivo": "C=0.85 | CPA_3d R$280 vs teto R$268",
+   "spend_dia": 561,
+   "cpa3": 280,
+   "roas3": 1.44,
+   "teto": 268,
+   "tipo": "PPT"
   }
  ],
  "decisoes_recentes": [
-  {
-   "data": "2026-09-08",
-   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro",
-   "acao_recomendada": "REDUZIR",
-   "spend_dia": 2867,
-   "acao_tomada": NaN,
-   "resultado": NaN
-  },
-  {
-   "data": "2026-09-08",
-   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Brasil",
-   "acao_recomendada": "REDUZIR",
-   "spend_dia": 749,
-   "acao_tomada": NaN,
-   "resultado": NaN
-  },
-  {
-   "data": "2026-09-08",
-   "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Julho | Semana 3",
-   "acao_recomendada": "AUMENTAR",
-   "spend_dia": 35191,
-   "acao_tomada": NaN,
-   "resultado": NaN
-  },
-  {
-   "data": "2026-09-08",
-   "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Julho | Top 20",
-   "acao_recomendada": "AUMENTAR",
-   "spend_dia": 5033,
-   "acao_tomada": NaN,
-   "resultado": NaN
-  },
-  {
-   "data": "2026-09-08",
-   "campanha": "[LAN] [ENE] [VENDA] [ADVANTAGE] Agosto",
-   "acao_recomendada": "AUMENTAR",
-   "spend_dia": 4254,
-   "acao_tomada": NaN,
-   "resultado": NaN
-  },
   {
    "data": "2026-09-09",
    "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro",
    "acao_recomendada": "REDUZIR",
    "spend_dia": 2785,
-   "acao_tomada": NaN,
-   "resultado": NaN
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-09",
    "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Brasil",
    "acao_recomendada": "REDUZIR",
    "spend_dia": 708,
-   "acao_tomada": NaN,
-   "resultado": NaN
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-09",
    "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Julho | Semana 3",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 23535,
-   "acao_tomada": NaN,
-   "resultado": NaN
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-09",
    "campanha": "[LAN] [ENE] [VENDA] [ADVANTAGE] Agosto",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 3026,
-   "acao_tomada": NaN,
-   "resultado": NaN
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-09",
    "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Julho | Top 20",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 2911,
-   "acao_tomada": NaN,
-   "resultado": NaN
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-09",
    "campanha": "[LAN] [ENE] [VENDA] [ADVANTAGE] Agosto | Pre venda",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 1140,
-   "acao_tomada": NaN,
-   "resultado": NaN
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-16",
    "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro",
    "acao_recomendada": "REDUZIR",
    "spend_dia": 5857,
-   "acao_tomada": "",
-   "resultado": ""
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-16",
    "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Brasil",
    "acao_recomendada": "REDUZIR",
    "spend_dia": 1416,
-   "acao_tomada": "",
-   "resultado": ""
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-16",
    "campanha": "[LAN] [BP10] [VENDA] [ADVANTAGE] Setembro",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 30392,
-   "acao_tomada": "",
-   "resultado": ""
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-16",
    "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Pack 2",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 5966,
-   "acao_tomada": "",
-   "resultado": ""
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-16",
    "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Escala | Maximizar conv.",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 4161,
-   "acao_tomada": "",
-   "resultado": ""
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-16",
    "campanha": "[PPT] [FNC] [VENDA] [ADVANTAGE] Brasil",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 3638,
-   "acao_tomada": "",
-   "resultado": ""
+   "acao_tomada": null,
+   "resultado": null
   },
   {
    "data": "2026-09-16",
    "campanha": "[LAN] [ENE] [VENDA] [ADVANTAGE] Agosto",
    "acao_recomendada": "AUMENTAR",
    "spend_dia": 1790,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-23",
+   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro",
+   "acao_recomendada": "AUMENTAR",
+   "spend_dia": 3570,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-28",
+   "campanha": "[PPT] [10R] [VENDA] [ADVANTAGE] Julho | Top 20",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 4103,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-28",
+   "campanha": "[LAN] [TEC] [VENDA] [ADVANTAGE] Setembro",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 3105,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-28",
+   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro | Ultimos dias",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 2497,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-28",
+   "campanha": "[LAN] [LAC] [VENDA] [ADVANTAGE] Setembro | Video View ENE Setembro | Oberte conversoes de todos os clientes",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 532,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-28",
+   "campanha": "[LAN] [LAC] [VENDA] [ADVANTAGE] Setembro | Video View ENE Agosto | Oberte conversoes de todos os clientes",
+   "acao_recomendada": "ALERTA",
+   "spend_dia": 541,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-28",
+   "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Top 20",
+   "acao_recomendada": "AUMENTAR",
+   "spend_dia": 1217,
+   "acao_tomada": null,
+   "resultado": null
+  },
+  {
+   "data": "2026-09-29",
+   "campanha": "[LAN] [CBR] [VENDA] [ADVANTAGE] Setembro | Pack 4",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 36715,
+   "acao_tomada": "",
+   "resultado": ""
+  },
+  {
+   "data": "2026-09-29",
+   "campanha": "[LAN] [TEC] [VENDA] [ADVANTAGE] Setembro",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 3035,
+   "acao_tomada": "",
+   "resultado": ""
+  },
+  {
+   "data": "2026-09-29",
+   "campanha": "[PPT] [TLR] [VENDA] [ADVANTAGE] Setembro | Ultimos dias",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 2658,
+   "acao_tomada": "",
+   "resultado": ""
+  },
+  {
+   "data": "2026-09-29",
+   "campanha": "[LAN] [LAC] [VENDA] [ADVANTAGE] Setembro | Video View ENE Setembro | Oberte conversoes de todos os clientes",
+   "acao_recomendada": "REDUZIR",
+   "spend_dia": 571,
+   "acao_tomada": "",
+   "resultado": ""
+  },
+  {
+   "data": "2026-09-29",
+   "campanha": "[LAN] [LAC] [VENDA] [ADVANTAGE] Setembro | Video View ENE Agosto | Oberte conversoes de todos os clientes",
+   "acao_recomendada": "ALERTA",
+   "spend_dia": 565,
    "acao_tomada": "",
    "resultado": ""
   }

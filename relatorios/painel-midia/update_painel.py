@@ -94,11 +94,12 @@ data = {
     "atualizado_em": datetime.now().isoformat(timespec="seconds"),
     "asof": asof.date().isoformat(), "demand_index": round(di, 2),
     "estrategico": estrategico, "v32": v32, "recomendacoes": recs,
-    "decisoes_recentes": log.tail(25).to_dict(orient="records"),
+    # campo vazio no CSV volta como NaN, que não existe em JSON e derruba a página
+    "decisoes_recentes": log.tail(25).astype(object).where(log.tail(25).notna(), None).to_dict(orient="records"),
     "params": {"b": B, "hl_beta": HL_ISTAR, "margem": MARGEM,
                "nota_margem": "margem 0,75 = cenário digital central (MARGEM.md); pendente financeiro"},
 }
-(HERE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
+(HERE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False))
 print(f"✓ data.json atualizado — asof {hoje} | {len(recs)} campanhas | "
       f"spend R${spend_ma7:,.0f}/d vs I* R${estrategico['istar_margem']:,.0f}")
 
