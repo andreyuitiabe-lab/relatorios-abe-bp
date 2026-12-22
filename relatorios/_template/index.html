@@ -158,6 +158,12 @@
       <canvas id="meuGrafico" height="200"></canvas>
     </div>
 
+    <!-- Realizado × meta × período anterior: sempre com NOTACAO -->
+    <div class="card" style="margin-top:16px">
+      <p class="label"><!-- O que o gráfico mede · unidade · período --></p>
+      <canvas id="graficoSerie" height="110"></canvas>
+    </div>
+
     <!-- Tabela -->
     <div class="card" style="margin-top:16px">
       <table>
@@ -217,6 +223,58 @@ const valueLabels = (fmt) => ({
 });
 const pct = v => v.toLocaleString('pt-BR') + '%';
 
+/* notação fixa: o mesmo conceito tem o mesmo visual em todo relatório.
+   Com várias entidades no gráfico, a cor é da entidade; o traço da meta não muda. */
+const NOTACAO = {
+  realizado: { borderColor: S1,        backgroundColor: S1,        borderWidth: 2,   pointRadius: 0, pointHoverRadius: 5 },
+  anterior:  { borderColor: MUTED,     backgroundColor: BASELINE,  borderWidth: 2,   pointRadius: 0, pointHoverRadius: 5 },
+  meta:      { borderColor: "#475569", backgroundColor: "#475569", borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 4, borderDash: [6, 4], type: 'line' },
+};
+
+/* plugin: nome da série na ponta da linha, no lugar da legenda.
+   A legenda volta sozinha quando as pontas ficam coladas e permanece com 2+ séries de barra.
+   ds.rotulo troca o texto da ponta (ex.: "Meta 10.000"). */
+const nomeNaPonta = {
+  id: 'nomeNaPonta',
+  _linhas: c => c.data.datasets.map((ds, i) => ({ ds, i })).filter(({ ds }) => (ds.type ?? c.config.type) === 'line'),
+  _pontas(c) {
+    return this._linhas(c).filter(({ i }) => c.isDatasetVisible(i)).map(({ ds, i }) => {
+      const k = ds.data.findLastIndex(v => v != null);
+      return k < 0 ? null : { txt: ds.rotulo ?? ds.label, ...c.getDatasetMeta(i).data[k].getProps(['x', 'y'], true) };
+    }).filter(Boolean).sort((a, b) => a.y - b.y);
+  },
+  beforeInit(c) {
+    const linhas = this._linhas(c);
+    c.ctx.save(); c.ctx.font = "600 12px " + FONT;
+    const larg = Math.max(0, ...linhas.map(({ ds }) => c.ctx.measureText(ds.rotulo ?? ds.label).width));
+    c.ctx.restore();
+    c.options.layout.padding = { right: Math.ceil(larg) + 14, top: 8 };
+    const leg = c.options.plugins.legend, ehLinha = new Set(linhas.map(l => l.i));
+    leg.display = c.data.datasets.length - linhas.length > 1;
+    leg.labels.usePointStyle = true; leg.labels.pointStyleWidth = 22;
+    leg.labels.generateLabels = ch => Chart.defaults.plugins.legend.labels.generateLabels(ch)
+      .map(l => !ehLinha.has(l.datasetIndex) ? { ...l, pointStyle: 'rect' }
+        : { ...l, pointStyle: 'line', lineWidth: 2, lineDash: ch.data.datasets[l.datasetIndex].borderDash ? [4, 3] : [] });
+    c.data.datasets.forEach((ds, i) => { if (!ehLinha.has(i)) ds.borderWidth = 0; });
+  },
+  afterUpdate(c) {
+    const p = this._pontas(c);
+    c.$coladas = p.some((a, i) => i > 0 && a.y - p[i - 1].y < 15);
+    if (c.$coladas && !c.options.plugins.legend.display) {
+      c.options.plugins.legend.display = true;
+      /* stop(): sem ele a animação em curso leva as linhas para a posição antiga */
+      setTimeout(() => { c.stop(); c.update('none'); });
+    }
+  },
+  afterDatasetsDraw(c) {
+    if (c.$coladas) return;
+    const { ctx } = c; ctx.save();
+    ctx.font = "600 12px " + FONT; ctx.fillStyle = "#3a4254"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    this._pontas(c).forEach(p => ctx.fillText(p.txt, p.x + 8, p.y));
+    ctx.restore();
+  }
+};
+
 /* linha de comparação do KPI: "▲ 12,0% vs. semana anterior · melhor"
    k = { valor, base, base_label }   pp: diferença em pontos percentuais (para taxas)
    subirEhBom: false para custo, CAC, churn */
@@ -260,6 +318,29 @@ function initCharts(D) {
       }
     },
     plugins: [valueLabels(v => v.toFixed(2).replace('.', ',') + '%')]
+  });
+
+  /* realizado × meta × anterior */
+  const n0 = v => v.toLocaleString('pt-BR');
+  new Chart(graficoSerie, {
+    type: 'line',
+    data: {
+      labels: D.serie.labels,
+      datasets: [
+        { label: 'Realizado', data: D.serie.realizado, ...NOTACAO.realizado },
+        { label: D.serie.anterior_label, data: D.serie.anterior, ...NOTACAO.anterior },
+        { label: 'Meta', rotulo: 'Meta ' + n0(D.serie.meta.at(-1)), data: D.serie.meta, ...NOTACAO.meta },
+      ]
+    },
+    options: {
+      interaction: { mode: 'index', intersect: false },
+      plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${n0(c.raw)} leads` } } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, grid: { color: GRID }, border: { display: false }, ticks: { maxTicksLimit: 5 } }
+      }
+    },
+    plugins: [nomeNaPonta]
   });
 
   /* tabela exemplo */

@@ -84,6 +84,12 @@ def build() -> dict:
     #         "leads": {"valor": ii(tot["leads"]), "base": ii(ant["leads"]), "base_label": "mês anterior"},
     #         "conv":  {"valor": fi(tot["conv"]),  "base": fi(ant["conv"]),  "base_label": "mês anterior"},
     #     },
+    #     "serie": {   # realizado × meta × anterior, mesma quantidade de pontos nas três
+    #         "labels":    [str(r["semana"]) for r in conv_rows],
+    #         "realizado": [ii(r["leads"]) for r in conv_rows],
+    #         "anterior":  [ii(r["leads_ant"]) for r in conv_rows], "anterior_label": "Mês anterior",
+    #         "meta":      [META_SEMANAL] * len(conv_rows),
+    #     },
     #     "semanal": {
     #         "labels": [str(r["semana"]) for r in conv_rows],
     #         "leads":  [ii(r["leads"])   for r in conv_rows],
